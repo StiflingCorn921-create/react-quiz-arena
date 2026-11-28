@@ -15,7 +15,7 @@ P5: B, because dispatch queues a re-render rather than updating the DOM immediat
 P6: B, because when status changes to 'finished', App stops rendering <Timer>, so React unmounts it and runs the useEffect cleanup function (clearInterval(id)). Actually: The interval stopped as soon as the finish screen appeared.
 P7: B, because React StrictMode runs the effect twice in development; without the cleanup function, the first interval is never cleared, so two intervals run every second. Actually: 2 seconds disappeared for every real second.
 P8: B, because each call to useLocalStorage creates its own independent useState hook, so updating one writes to localStorage but does not update the other component's state. Actually: The other component still showed the old list until it remounted or the page refreshed.
-P9:
+P9: C, because typing "Ana" triggers 3 state updates in FinishScreen (re-rendering Leaderboard 3 times), and React StrictMode renders twice in development (3 x 2 = 6). Actually: "sorting" was logged 6 times in the Console.
 P10:
 
 ## Part C · Bug hunt
