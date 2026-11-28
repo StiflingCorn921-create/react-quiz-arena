@@ -23,7 +23,7 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and "Too many re-renders" in the Console. It happened because onClick={giveBonus()} called giveBonus() immediately during render instead of passing the function, which called setXp() in an infinite render loop. Fixed by changing it to onClick={giveBonus}.
 Bug 2: Typing a single letter in the name box caused it to lose focus. It happened because NameField was defined inside PlayerCard, so every state update created a new component type and React unmounted and remounted the input on every keystroke. Fixed by moving NameField outside PlayerCard and passing name and onChange as props.
-Bug 3:
+Bug 3: Clicking "Bonus +5 XP" only added 1 XP instead of 5. It happened because state in a render is a snapshot, so calling setXp(xp + 1) five times in a loop queued the same value (xp + 1) five times. Fixed by using an updater function: setXp((x) => x + 1).
 Bug 4:
 Bug 5:
 
