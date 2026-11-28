@@ -1,16 +1,23 @@
 import { useEffect, useRef } from 'react'
 
 function optionClass(i, answer, correct) {
-    if (answer === null)
-      return 'cursor-pointer border-stone-300 hover:border-[#8B1C2C]'
-    if (i === correct) return 'border-teal-600 bg-teal-50'
-    if (i === answer) return 'border-red-500 bg-red-50'
-    return 'border-stone-200 opacity-50'
-  }
-  
-function Question({ question, answer, isLast, dispatch }) {
+  if (answer === null)
+    return 'cursor-pointer border-stone-300 hover:border-[#8B1C2C]'
+  if (i === correct) return 'border-teal-600 bg-teal-50'
+  if (i === answer) return 'border-red-500 bg-red-50'
+  return 'border-stone-200 opacity-50'
+}
+
+function Question({
+  question,
+  answer,
+  isLast,
+  lifelineUsed,
+  hiddenOptions,
+  dispatch,
+}) {
   const nextRef = useRef(null)
- 
+
   useEffect(() => {
     if (answer !== null) nextRef.current.focus()
   }, [answer])
@@ -19,17 +26,31 @@ function Question({ question, answer, isLast, dispatch }) {
     function handleKeyDown(e) {
       if (answer !== null) return
       const index = Number(e.key) - 1
-      if (index >= 0 && index < question.options.length) {
+      if (
+        index >= 0 &&
+        index < question.options.length &&
+        !hiddenOptions.includes(index)
+      ) {
         dispatch({ type: 'answer', option: index })
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [answer, question.options.length, dispatch])
- 
+  }, [answer, question.options.length, hiddenOptions, dispatch])
+
+  function handleFiftyFifty() {
+    const wrong = question.options
+      .map((_, i) => i)
+      .filter((i) => i !== question.answer)
+    const keep = Math.floor(Math.random() * wrong.length)
+    const hidden = wrong.filter((_, idx) => idx !== keep)
+    dispatch({ type: 'useFiftyFifty', hidden })
+  }
+
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
+
   return (
     <div className="rounded-xl bg-white p-6 shadow">
       <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-[#8B1C2C]">
@@ -37,22 +58,34 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-        {question.options.map((option, i) => (
-          <button
-            key={option}
-            type="button"
-            disabled={answer !== null}
-            onClick={() => dispatch({ type: 'answer', option: i })}
-            className={
-              'rounded-lg border-2 px-4 py-3 text-left ' +
-              optionClass(i, answer, question.answer)
-            }
-          >
-            <span className="mr-2 font-mono text-stone-400">{i + 1}.</span>
-            {option}
-          </button>
-        ))}
+        {question.options.map((option, i) => {
+          if (hiddenOptions.includes(i)) return null
+          return (
+            <button
+              key={option}
+              type="button"
+              disabled={answer !== null}
+              onClick={() => dispatch({ type: 'answer', option: i })}
+              className={
+                'rounded-lg border-2 px-4 py-3 text-left ' +
+                optionClass(i, answer, question.answer)
+              }
+            >
+              <span className="mr-2 font-mono text-stone-400">{i + 1}.</span>
+              {option}
+            </button>
+          )
+        })}
       </div>
+      {answer === null && !lifelineUsed && (
+        <button
+          type="button"
+          onClick={handleFiftyFifty}
+          className="mt-4 w-full cursor-pointer rounded-lg border-2 border-amber-500 py-2 font-semibold text-amber-700 hover:bg-amber-50"
+        >
+          Use 50/50
+        </button>
+      )}
       {answer !== null && (
         <button
           ref={nextRef}
