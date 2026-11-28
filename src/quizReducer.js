@@ -16,6 +16,7 @@ export function quizReducer(state, action) {
     case 'start':
       return {
         ...state,
+        questions: action.questions ?? state.questions,
         status: 'active',
         index: 0,
         answer: null,
