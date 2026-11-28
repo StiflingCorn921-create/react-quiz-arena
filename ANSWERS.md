@@ -16,7 +16,7 @@ P6: B, because when status changes to 'finished', App stops rendering <Timer>, s
 P7: B, because React StrictMode runs the effect twice in development; without the cleanup function, the first interval is never cleared, so two intervals run every second. Actually: 2 seconds disappeared for every real second.
 P8: B, because each call to useLocalStorage creates its own independent useState hook, so updating one writes to localStorage but does not update the other component's state. Actually: The other component still showed the old list until it remounted or the page refreshed.
 P9: C, because typing "Ana" triggers 3 state updates in FinishScreen (re-rendering Leaderboard 3 times), and React StrictMode renders twice in development (3 x 2 = 6). Actually: "sorting" was logged 6 times in the Console.
-P10:
+P10: B, because outside <SettingsContext>, useContext(SettingsContext) returns the default value null, so destructuring difficulty throws a TypeError. Actually: The page went blank and the Console showed an error about reading 'difficulty' of null.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
