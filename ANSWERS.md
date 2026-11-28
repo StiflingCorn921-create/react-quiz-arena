@@ -22,7 +22,7 @@ P10: B, because outside <SettingsContext>, useContext(SettingsContext) returns t
 For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: Saw a blank page and "Too many re-renders" in the Console. It happened because onClick={giveBonus()} called giveBonus() immediately during render instead of passing the function, which called setXp() in an infinite render loop. Fixed by changing it to onClick={giveBonus}.
-Bug 2:
+Bug 2: Typing a single letter in the name box caused it to lose focus. It happened because NameField was defined inside PlayerCard, so every state update created a new component type and React unmounted and remounted the input on every keystroke. Fixed by moving NameField outside PlayerCard and passing name and onChange as props.
 Bug 3:
 Bug 4:
 Bug 5:
