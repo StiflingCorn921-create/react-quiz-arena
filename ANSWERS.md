@@ -12,8 +12,8 @@ P2: B, because if question.json does not exist, either res.ok is false or res.js
 P3: C, because quizReducer throws an Error in the default case for unknown action 'strat', which crashes rendering. Actually: The page went blank and the Console showed "Uncaught Error: Unknown action: strat".
 P4: A, because "A string of HTML" (index 0) is wrong (the correct answer is index 1), so points stay at 0 and optionClass highlights the selected option red, the correct option green, and fades the other two. Actually: 0 / 120 points showed, my option turned red, the right one turned green, and the other two faded.
 P5: B, because dispatch queues a re-render rather than updating the DOM immediately, so nextRef.current is still null during the click handler and throws an error. Actually: Next appeared (from the queued re-render/effect) but was not focused by the click handler, and the Console showed a TypeError about reading 'focus' of null.
-P6:
-P7:
+P6: B, because when status changes to 'finished', App stops rendering <Timer>, so React unmounts it and runs the useEffect cleanup function (clearInterval(id)). Actually: The interval stopped as soon as the finish screen appeared.
+P7: B, because React StrictMode runs the effect twice in development; without the cleanup function, the first interval is never cleared, so two intervals run every second. Actually: 2 seconds disappeared for every real second.
 P8:
 P9:
 P10:
