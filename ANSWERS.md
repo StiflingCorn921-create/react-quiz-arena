@@ -21,7 +21,7 @@ P10: B, because outside <SettingsContext>, useContext(SettingsContext) returns t
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
+Bug 1: Saw a blank page and "Too many re-renders" in the Console. It happened because onClick={giveBonus()} called giveBonus() immediately during render instead of passing the function, which called setXp() in an infinite render loop. Fixed by changing it to onClick={giveBonus}.
 Bug 2:
 Bug 3:
 Bug 4:
